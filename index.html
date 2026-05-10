@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdominal Examination Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 750px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.5rem; letter-spacing: 0.5px; }
+        header p { margin: 5px 0 15px; color: var(--gray); font-weight: 600; }
+        
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 25px; font-size: 1.05rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; display: inline-block; width: 100%; max-width: 280px; }
+        .btn:hover { transform: scale(1.03); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-yes { background: var(--success); width: 45%; margin: 5px; }
+        .btn-no { background: var(--error); width: 45%; margin: 5px; }
+        .btn-menu { max-width: 100%; margin: 10px 0; font-size: 1.1rem; padding: 15px; }
+        
+        .question-box { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; text-align: left; color: var(--secondary); line-height: 1.6; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .badge { display: inline-block; background: var(--accent); color: white; padding: 5px 15px; border-radius: 50px; font-size: 0.85rem; margin-bottom: 15px; font-weight: bold; text-transform: uppercase; }
+        
+        /* MCQ Styles */
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; font-size: 1rem;}
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        /* Essay Styles */
+        .essay-area { width: 92%; height: 120px; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-family: inherit; font-size: 1rem; margin-bottom: 15px; resize: vertical; background: #fafafa; }
+        .essay-area:focus { border-color: var(--primary); outline: none; background: #fff; }
+        .model-answer-box { display: none; background: #e8f4f8; border-left: 5px solid var(--primary); padding: 20px; margin-top: 20px; text-align: left; border-radius: 8px; font-size: 0.95rem; line-height: 1.6; white-space: pre-line; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="main-menu-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 20px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h2 style="color:var(--primary); margin-bottom: 5px;">Abdominal Examination</h2>
+        <p style="color: var(--gray); margin-bottom: 25px;">Choose your challenge mode:</p>
+        
+        <button class="btn btn-menu" onclick="startExam('mcq')">📝 MCQ Exam (20 Questions)</button>
+        <button class="btn btn-menu" onclick="startExam('essay')">✍️ Written/Essay Exam (10 Questions)</button>
+    </div>
+
+    <div id="mcq-screen" class="screen">
+        <header><h2 style="color:var(--primary); margin:0;">MCQ Exam</h2></header>
+        <div class="progress-bar"><div id="mcq-progress" class="progress-fill"></div></div>
+        <div id="mcq-timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <span class="badge" id="mcq-badge">MCQ</span>
+        <div class="question-box" id="mcq-question-text"></div>
+        
+        <div class="options" id="mcq-options-container"></div>
+        
+        <div id="mcq-explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="mcq-explanation-text"></span>
+        </div>
+        
+        <button id="mcq-next-btn" class="btn" style="display:none; width:100%; margin-top:20px;" onclick="nextMcqQuestion()">Next Question ➡️</button>
+    </div>
+
+    <div id="essay-screen" class="screen">
+        <header><h2 style="color:var(--primary); margin:0;">Written Exam</h2></header>
+        <div class="progress-bar"><div id="essay-progress" class="progress-fill"></div></div>
+        <div id="essay-timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <span class="badge" id="essay-type-badge">Type</span>
+        <div class="question-box" id="essay-question-text"></div>
+        
+        <textarea class="essay-area" id="essay-user-input" placeholder="Type your answer here... (Self-check mode)"></textarea>
+        
+        <button id="essay-show-model-btn" class="btn" onclick="showEssayModelAnswer()" style="width:100%;">👁️ Show Model Answer</button>
+        
+        <div id="essay-model-answer-display" class="model-answer-box">
+            <strong>📝 Model Answer (From Lecture):</strong><br>
+            <span id="essay-model-text"></span>
+        </div>
+        
+        <div id="essay-self-grade-section" style="display:none; margin-top:20px; border-top:1px solid #eee; padding-top:15px;">
+            <p style="font-weight:600; margin-bottom:10px;">Compare your answer. Did you get the key points?</p>
+            <div style="display:flex; justify-content:center;">
+                <button class="btn btn-yes" onclick="gradeEssay(true)">✅ Correct</button>
+                <button class="btn btn-no" onclick="gradeEssay(false)">❌ Incorrect</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <p id="result-exam-type" style="font-weight:bold; color:var(--gray);"></p>
+        <div style="font-size:3.5rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:8px 25px; border-radius:50px; font-weight:700; margin:10px auto 25px; display:inline-block;" id="rank-text">Student</div>
+        
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    /* ==================== DATA SECTION ==================== */
+    
+    // 20 MCQs strictly from Abdominal examination.pdf
+    const mcqQuestions = [
+        {
+            question: "What is the critical and correct order of the abdominal examination?",
+            options: ["Inspection, Palpation, Percussion, Auscultation", "Inspection, Auscultation, Percussion, Palpation", "Auscultation, Inspection, Palpation, Percussion", "Inspection, Percussion, Auscultation, Palpation"],
+            correct: 1,
+            explanation: "الترتيب مهم جداً: بنبدأ بـ Inspection وبعدين Auscultation قبل الـ Palpation عشان منأثرش على أصوات الأمعاء."
+        },
+        {
+            question: "During the abdominal exam, auscultation must be done:",
+            options: ["After percussion", "After deep palpation", "Before palpation", "At the very end of the exam"],
+            correct: 2,
+            explanation: "مكتوب صراحة في الملف: Auscultate BEFORE palpating! لأن الضغط على البطن بيغير الـ bowel sounds."
+        },
+        {
+            question: "For proper inspection, the abdomen should be adequately exposed from:",
+            options: ["The neck to the knees", "The inferior chest to the anterior iliac spines bilaterally", "The umbilicus to the symphysis pubis", "The nipples to the mid-thigh"],
+            correct: 1,
+            explanation: "الـ Exposure الصح بيكون من الـ inferior chest لحد الـ anterior iliac spines من الناحيتين."
+        },
+        {
+            question: "When auscultating bowel sounds, if you do not hear any sounds initially, how long should you listen before stating they are absent?",
+            options: ["10-15 seconds", "30 seconds", "1 minute", "A full 2 minutes"],
+            correct: 3,
+            explanation: "لو مفيش أصوات، لازم تسمع لمدة دقيقتين كاملين (full two minutes) قبل ما تحكم إن مفيش bowel sounds."
+        },
+        {
+            question: "What is the normal frequency of bowel sounds?",
+            options: ["Every second", "Every 15 to 20 seconds", "From every other second to every 12 seconds", "Once a minute"],
+            correct: 2,
+            explanation: "الأصوات الطبيعية للأمعاء بتحصل من كل ثانيتين (every other second) لحد كل 12 ثانية."
+        },
+        {
+            question: "During percussion of the abdomen, most examiners will percuss how many areas?",
+            options: ["4 areas", "6 areas", "8 or more areas", "Only 2 areas"],
+            correct: 2,
+            explanation: "الـ Percussion بيتعمل فوق وتحت السرة يمين وشمال، وعادة بنفحص 8 أو أكتر من الأماكن."
+        },
+        {
+            question: "When estimating liver span by percussion, you should proceed from:",
+            options: ["Areas of dullness to areas of resonance", "Areas of resonance to areas of dullness", "Areas of tympany to areas of hyper-resonance", "Left to right only"],
+            correct: 1,
+            explanation: "عشان ودنك تميز الصوت أسهل، بنبدأ من الـ resonance للـ dullness."
+        },
+        {
+            question: "What is the normal liver span in the midclavicular line?",
+            options: ["4 to 8 cm", "6 to 12 cm", "10 to 15 cm", "12 to 18 cm"],
+            correct: 1,
+            explanation: "حجم الكبد الطبيعي (Liver span) في خط الـ midclavicular بيكون بين 6 لـ 12 سم."
+        },
+        {
+            question: "To determine the UPPER border of the liver, where do you start percussing?",
+            options: ["Below the umbilicus moving upward", "In the midclavicular line starting in the chest and moving down", "In the anterior axillary line moving medially", "At the level of the 12th rib"],
+            correct: 1,
+            explanation: "للحد العلوي، بنبدأ من الصدر (chest) في الـ midclavicular line وننزل لتحت لحد ما الصوت يتغير من Resonant لـ Dull."
+        },
+        {
+            question: "The 'Liver Scratch Test' relies on which acoustic principle?",
+            options: ["Sound is conducted better in air than in liquids", "Sound is conducted better in solids than in air", "Sound pitch increases over hollow organs", "Scratching creates a high-frequency resonance"],
+            correct: 1,
+            explanation: "الـ Scratch test بيعتمد على إن الصوت بينتقل أحسن في المواد الصلبة (الكبد) مقارنة بالهواء."
+        },
+        {
+            question: "During LIGHT palpation of the abdomen, approximately how far down should you press?",
+            options: ["1 cm", "4 cm", "6 cm", "Just touching the skin"],
+            correct: 0,
+            explanation: "في الـ Light palpation بنضغط حوالي 1 سم بس."
+        },
+        {
+            question: "While palpating the patient's abdomen, where should the examiner look?",
+            options: ["At their own hands", "At the patient's umbilicus", "At the patient's face", "At the stethoscope"],
+            correct: 2,
+            explanation: "لازم تبص على وش المريض (patient's face) عشان تلاحظ أي علامات ألم (tenderness)."
+        },
+        {
+            question: "During DEEP palpation of the abdomen, approximately how far down should you press?",
+            options: ["1 cm", "2 cm", "4 cm", "8 cm"],
+            correct: 2,
+            explanation: "في الـ Deep palpation بنستخدم الإيدين وبنضغط حوالي 4 سم."
+        },
+        {
+            question: "When palpating the liver (standard method), where should the examiner stand?",
+            options: ["At the patient's head", "On the patient's left side", "On the patient's right side", "At the foot of the bed"],
+            correct: 2,
+            explanation: "الدكتور لازم يقف على يمين المريض (pt's right side)."
+        },
+        {
+            question: "In the alternative method for palpating the liver using two hands, what is the function of the second hand?",
+            options: ["To lift the patient's back", "To apply pressure to the dorsum of the palpating hand", "To hold the stethoscope", "To palpate the spleen simultaneously"],
+            correct: 1,
+            explanation: "في الطريقة البديلة، إيد بتحس (palpate) والإيد التانية بتضغط عليها من فوق (apply pressure to dorsum)."
+        },
+        {
+            question: "Which of the following describes the correct respiratory timing when capturing the kidneys during palpation?",
+            options: ["Take a deep breath, capture kidney, exhale, slowly release kidney", "Exhale completely, capture kidney, inhale deeply", "Hold breath, capture kidney, cough", "Breathe normally while capturing"],
+            correct: 0,
+            explanation: "الخطوات: المريض ياخد نفس عميق، تمسك الكلية (capture)، المريض يخرج النفس (exhale)، وتسيب الكلية ببطء."
+        },
+        {
+            question: "If the spleen is NOT palpable while the patient is supine, what position should the patient be placed in to palpate it?",
+            options: ["Prone position", "Left lateral decubitus", "Right lateral decubitus", "Sitting upright"],
+            correct: 2,
+            explanation: "لو الطحال مش محسوس وهو نايم على ظهره، بنخليه ينام على جنبه اليمين (Right lateral decubitus)."
+        },
+        {
+            question: "When palpating the abdominal aorta, what is the goal?",
+            options: ["To feel its length", "To feel only the right wall", "To feel both the left and right walls of the aorta", "To auscultate a bruit"],
+            correct: 2,
+            explanation: "الهدف من الـ Palpation هنا إنك تحس الجدارين اليمين والشمال للـ Aorta."
+        },
+        {
+            question: "For examining the lower border of the liver, where do you begin percussion?",
+            options: ["At the nipple line", "Below the umbilicus and proceed upward", "At the 5th intercostal space", "In the left lower quadrant"],
+            correct: 1,
+            explanation: "عشان تجيب الحد السفلي، بتبدأ من تحت السرة (below umbilicus) وتطلع لفوق لحد ما تلاقي Dullness."
+        },
+        {
+            question: "Which part of the stethoscope do most examiners use to auscultate the abdomen?",
+            options: ["Only the bell", "The diaphragm", "The tubing", "The earpieces"],
+            correct: 1,
+            explanation: "معظم الدكاترة بيستخدموا الـ Diaphragm عشان يسمعوا الـ bowel sounds، رغم إن الـ bell ممكن يُستخدم."
+        }
+    ];
+
+    // 10 Essay Questions strictly from Abdominal examination.pdf
+    const essayQuestions = [
+        {
+            type: "Enumerate",
+            question: "Enumerate the correct sequence (order) of steps in an abdominal examination.",
+            modelAnswer: "1. Inspection\n2. Auscultation\n3. Percussion\n4. Palpation"
+        },
+        {
+            type: "Define",
+            question: "Define the boundaries for 'adequate exposure' during inspection of the abdomen.",
+            modelAnswer: "The patient should be exposed from the inferior chest to the anterior iliac spines bilaterally."
+        },
+        {
+            type: "Short Note",
+            question: "What are the rules regarding the duration of listening during abdominal auscultation? (How long to listen initially, and how long if no sounds are heard?)",
+            modelAnswer: "1. You should listen for at least 10-15 seconds to note pitch and frequency.\n2. If you do not hear any bowel sounds, you should listen for a full two minutes before stating they are absent."
+        },
+        {
+            type: "Short Note",
+            question: "Describe how to determine the UPPER border of the liver by percussion.",
+            modelAnswer: "In the midclavicular line, start percussing in the chest moving down towards the abdomen about 1/2 to 1 cm at a time. Note where the percussion notes change from resonate to dull."
+        },
+        {
+            type: "Short Note",
+            question: "Describe how to determine the LOWER border of the liver by percussion.",
+            modelAnswer: "In the midclavicular line, begin percussion below the umbilicus and proceed upward until dullness is encountered."
+        },
+        {
+            type: "Give Reason",
+            question: "Give Reason: Explain the acoustic principle behind the Liver Scratch Test.",
+            modelAnswer: "Since sound is conducted better in solids than in air, when the louder sounds are heard (while scratching), you are over the solid liver."
+        },
+        {
+            type: "Enumerate",
+            question: "State the recommended depth (in cm) for both Light Palpation and Deep Palpation.",
+            modelAnswer: "1. Light Palpation: Press down around 1 cm.\n2. Deep Palpation: Press down around 4 cm."
+        },
+        {
+            type: "Give Reason",
+            question: "Give Reason: Why is it important to look at the patient's face during abdominal palpation?",
+            modelAnswer: "To see if any tenderness is elicited."
+        },
+        {
+            type: "Short Note",
+            question: "Describe the 'Alternative Method' for palpation of the liver involving both hands.",
+            modelAnswer: "Use the fingers of one hand to palpate, and the other hand is used to apply pressure to the dorsum of the first hand. Thus, the palpating hand does not need to apply the pressure."
+        },
+        {
+            type: "Enumerate",
+            question: "Enumerate the specific steps related to the patient's respiration when palpating the kidneys.",
+            modelAnswer: "1. Take a deep breath\n2. Capture kidney\n3. Exhale\n4. Slowly release kidney"
+        }
+    ];
+
+    /* ==================== APP LOGIC ==================== */
+    
+    let currentMode = ''; // 'mcq' or 'essay'
+    let currentQIndex = 0;
+    let score = 0;
+    let timerInterval;
+    const timePerMcq = 60;
+    const timePerEssay = 90;
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+
+    function startExam(mode) {
+        currentMode = mode;
+        currentQIndex = 0;
+        score = 0;
+        
+        document.getElementById('main-menu-screen').classList.remove('active');
+        
+        if(mode === 'mcq') {
+            document.getElementById('mcq-screen').classList.add('active');
+            loadMcqQuestion();
+        } else {
+            document.getElementById('essay-screen').classList.add('active');
+            loadEssayQuestion();
+        }
+    }
+
+    /* --- MCQ LOGIC --- */
+    function loadMcqQuestion() {
+        clearInterval(timerInterval);
+        document.getElementById('mcq-next-btn').style.display = 'none';
+        document.getElementById('mcq-explanation').style.display = 'none';
+        
+        const q = mcqQuestions[currentQIndex];
+        document.getElementById('mcq-question-text').innerText = `Q${currentQIndex + 1}. ${q.question}`;
+        document.getElementById('mcq-progress').style.width = ((currentQIndex / mcqQuestions.length) * 100) + "%";
+        
+        const container = document.getElementById('mcq-options-container');
+        container.innerHTML = '';
+        
+        q.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => selectMcqAnswer(idx, btn);
+            container.appendChild(btn);
+        });
+        
+        startTimer(timePerMcq, 'mcq');
+    }
+
+    function selectMcqAnswer(selectedIndex, btn) {
+        clearInterval(timerInterval);
+        const q = mcqQuestions[currentQIndex];
+        const allBtns = document.getElementById('mcq-options-container').querySelectorAll('.option-btn');
+        
+        allBtns.forEach(b => b.classList.add('disabled'));
+        
+        if(selectedIndex === q.correct) {
+            btn.classList.add('correct');
+            score++;
+            playSound('correct');
+        } else {
+            btn.classList.add('wrong');
+            allBtns[q.correct].classList.add('correct');
+            playSound('wrong');
+        }
+        
+        document.getElementById('mcq-explanation-text').innerText = q.explanation;
+        document.getElementById('mcq-explanation').style.display = 'block';
+        
+        const nextBtn = document.getElementById('mcq-next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQIndex === mcqQuestions.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function nextMcqQuestion() {
+        currentQIndex++;
+        if(currentQIndex < mcqQuestions.length) {
+            loadMcqQuestion();
+        } else {
+            showResultScreen();
+        }
+    }
+
+    /* --- ESSAY LOGIC --- */
+    function loadEssayQuestion() {
+        clearInterval(timerInterval);
+        document.getElementById('essay-model-answer-display').style.display = 'none';
+        document.getElementById('essay-self-grade-section').style.display = 'none';
+        document.getElementById('essay-show-model-btn').style.display = 'block';
+        document.getElementById('essay-user-input').value = "";
+        
+        const q = essayQuestions[currentQIndex];
+        document.getElementById('essay-type-badge').innerText = q.type;
+        document.getElementById('essay-question-text').innerText = `Q${currentQIndex + 1}. ${q.question}`;
+        document.getElementById('essay-progress').style.width = ((currentQIndex / essayQuestions.length) * 100) + "%";
+        
+        startTimer(timePerEssay, 'essay');
+    }
+
+    function showEssayModelAnswer() {
+        clearInterval(timerInterval);
+        const q = essayQuestions[currentQIndex];
+        document.getElementById('essay-model-text').innerText = q.modelAnswer;
+        document.getElementById('essay-model-answer-display').style.display = 'block';
+        document.getElementById('essay-self-grade-section').style.display = 'block';
+        document.getElementById('essay-show-model-btn').style.display = 'none';
+    }
+
+    function gradeEssay(isCorrect) {
+        if(isCorrect) {
+            score++;
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+        currentQIndex++;
+        if(currentQIndex < essayQuestions.length) {
+            loadEssayQuestion();
+        } else {
+            showResultScreen();
+        }
+    }
+
+    /* --- TIMER & RESULTS --- */
+    function startTimer(duration, mode) {
+        let timeLeft = duration;
+        const timerDisplay = document.getElementById(`${mode}-timer`);
+        timerDisplay.innerText = `⏳ ${timeLeft}s`;
+        
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerDisplay.innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                if(mode === 'mcq') {
+                    // Time out for MCQ
+                    const q = mcqQuestions[currentQIndex];
+                    const allBtns = document.getElementById('mcq-options-container').querySelectorAll('.option-btn');
+                    allBtns.forEach(b => b.classList.add('disabled'));
+                    allBtns[q.correct].classList.add('correct');
+                    playSound('wrong');
+                    document.getElementById('mcq-explanation-text').innerText = q.explanation;
+                    document.getElementById('mcq-explanation').style.display = 'block';
+                    document.getElementById('mcq-next-btn').style.display = 'block';
+                } else {
+                    // Time out for Essay
+                    showEssayModelAnswer();
+                }
+            }
+        }, 1000);
+    }
+
+    function showResultScreen() {
+        document.getElementById('mcq-screen').classList.remove('active');
+        document.getElementById('essay-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let totalQuestions = currentMode === 'mcq' ? mcqQuestions.length : essayQuestions.length;
+        const percentage = Math.round((score / totalQuestions) * 100);
+        
+        document.getElementById('result-exam-type').innerText = currentMode === 'mcq' ? "MCQ Exam (20 Questions)" : "Written/Essay Exam (10 Questions)";
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const modeText = currentMode === 'mcq' ? 'MCQ Exam' : 'Written Exam';
+        const message = `Hello Dr. El-Sayed, I completed the [Abdominal Examination - ${modeText}]\nScore: ${percentage}% (${score}/${totalQuestions})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+    }
+</script>
+</body>
+</html>
